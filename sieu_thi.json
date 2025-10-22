@@ -1,0 +1,39 @@
+{
+  "categories": [
+    {"id":"all","name":"Tất cả"},
+    {"id":"gao","name":"Gạo & Ngũ cốc"},
+    {"id":"thucpham","name":"Thực phẩm khô"},
+    {"id":"doan","name":"Đồ ăn nhanh"},
+    {"id":"nuoc","name":"Đồ uống"},
+    {"id":"sua","name":"Sữa & Trứng"}
+  ],
+  "banners": {
+    "main": {"color":"#ff7043","label":"Khuyến mãi lớn tháng này"},
+    "side1": {"color":"#42a5f5","label":"Siêu ưu đãi"},
+    "side2": {"color":"#66bb6a","label":"Giao hàng nhanh"}
+  },
+  "products": [
+    {"id":"p1","title":"Gạo thơm Việt 5kg","category":"gao","price":175000,"color":"#f06292"},
+    {"id":"p2","title":"Mì tôm vị gà 5 gói","category":"doan","price":12000,"color":"#ba68c8"},
+    {"id":"p3","title":"Nước suối 1.5L","category":"nuoc","price":8000,"color":"#4dd0e1"},
+    {"id":"p4","title":"Sữa tươi 1L","category":"sua","price":28000,"color":"#ffd54f"},
+    {"id":"p5","title":"Đậu phộng rang 200g","category":"thucpham","price":15000,"color":"#a1887f"},
+    {"id":"p6","title":"Bánh quy bơ 150g","category":"doan","price":22000,"color":"#ff8a65"},
+    {"id":"p7","title":"Ngũ cốc ăn sáng 500g","category":"gao","price":85000,"color":"#90caf9"},
+    {"id":"p8","title":"Nước trà 330ml","category":"nuoc","price":9000,"color":"#c5e1a5"},
+    {"id":"p9","title":"Trứng gà sạch 10 quả","category":"sua","price":42000,"color":"#ffe082"},
+    {"id":"p10","title":"Bột ngọt 500g","category":"thucpham","price":17000,"color":"#bcaaa4"}
+    {"id":"p10","title":"Bột ngọt 500g","category":"thucpham","price":17000,"color":"#bcaaa4"}
+    
+  ],
+  "users": [
+    {"id":"u1","name":"Khách Demo","email":"demo@demo.vn","password":"demo123"}
+  ],
+  "brands": [
+    {"id":"b1","name":"Vinmart","color":"#e91e63"},
+    {"id":"b2","name":"Co.opmart","color":"#2196f3"},
+    {"id":"b3","name":"BigC","color":"#ff9800"},
+    {"id":"b4","name":"Lotte","color":"#8bc34a"},
+    {"id":"b5","name":"Aeon","color":"#9c27b0"}
+  ]
+}
