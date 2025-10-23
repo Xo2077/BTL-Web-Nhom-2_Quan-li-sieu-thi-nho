@@ -5,10 +5,7 @@ let state = {
   products: [],
   categories: [],
   banners: {},
-  users: [],
-  brands: [],
-  cart: JSON.parse(localStorage.getItem('cart_demo') || "{}"),
-  user: JSON.parse(localStorage.getItem('user_demo') || "null")
+  cart: JSON.parse(localStorage.getItem('cart_demo') || "{}")
 };
 
 function priceFmt(v){ return new Intl.NumberFormat('vi-VN').format(v) + "₫"; }
@@ -25,10 +22,6 @@ async function loadData(){
     state.products = data.products || [];
     state.categories = data.categories || [];
     state.banners = data.banners || {};
-    // load users from JSON + extra saved users
-    const extra = JSON.parse(localStorage.getItem('users_extra') || '[]');
-    state.users = [...(data.users || []), ...extra];
-    state.brands = data.brands || [];
     renderAll();
   }catch(err){
     console.error('Load JSON lỗi', err);
@@ -42,49 +35,6 @@ function renderBanners(){
   main.style.backgroundImage = `url("${svgDataUrl(state.banners.main?.color || '#333', state.banners.main?.label || '')}")`;
   b1.style.backgroundImage = `url("${svgDataUrl(state.banners.side1?.color || '#555', state.banners.side1?.label || '')}")`;
   b2.style.backgroundImage = `url("${svgDataUrl(state.banners.side2?.color || '#777', state.banners.side2?.label || '')}")`;
-}
-
-function renderBrands(){
-  const wrap = $('#brand-marquee');
-  if(!wrap) return;
-  wrap.innerHTML = '';
-  if(!state.brands || state.brands.length === 0) return;
-
-  // create single track (will be duplicated)
-  const track = document.createElement('div');
-  track.className = 'marquee-track';
-  state.brands.forEach(b => {
-    const it = document.createElement('div');
-    it.className = 'marquee-item';
-    it.textContent = b.name;
-    it.style.background = b.color || '#333';
-    track.appendChild(it);
-  });
-
-  // duplicate for seamless loop
-  const track2 = track.cloneNode(true);
-
-  // inner container that holds both tracks in a row
-  const inner = document.createElement('div');
-  inner.className = 'marquee-inner';
-  inner.appendChild(track);
-  inner.appendChild(track2);
-
-  // append to wrapper
-  wrap.appendChild(inner);
-
-  // compute distance to scroll = width of one track
-  // need to wait layout so offsetWidth is accurate
-  requestAnimationFrame(() => {
-    const trackWidth = track.offsetWidth;
-    if (!trackWidth) return;
-    const itemCount = state.brands.length;
-    const baseSeconds = Math.max(10, itemCount * 3); // adjust speed
-    // set animation by style to use exact pixel distance
-    inner.style.animation = `marquee-scroll ${baseSeconds}s linear infinite`;
-    // store distance as CSS var for keyframes
-    inner.style.setProperty('--marquee-distance', `${trackWidth}px`);
-  });
 }
 
 function renderCategories(){
@@ -191,91 +141,6 @@ function openCart(){
   }));
 }
 
-function updateAuthUI(){
-  const btn = $('#login-btn');
-  const info = $('#user-info');
-  if(state.user){
-    info.textContent = `Xin chào, ${state.user.name}`;
-    btn.textContent = 'Đăng xuất';
-  } else {
-    info.textContent = '';
-    btn.textContent = 'Đăng nhập';
-  }
-}
-
-function showLoginModal(){
-  $('#login-error').textContent = '';
-  $('#login-email').value = '';
-  $('#login-pass').value = '';
-  $('#login-remember').checked = false;
-  $('#login-modal').setAttribute('aria-hidden','false');
-}
-
-function closeLoginModal(){
-  $('#login-modal').setAttribute('aria-hidden','true');
-}
-
-function attemptLogin(){
-  const email = $('#login-email').value.trim();
-  const pass = $('#login-pass').value;
-  if(!email || !pass){ $('#login-error').textContent = 'Vui lòng nhập email và mật khẩu.'; return; }
-  const u = state.users.find(x => x.email.toLowerCase() === email.toLowerCase() && x.password === pass);
-  if(!u){ $('#login-error').textContent = 'Thông tin đăng nhập không hợp lệ.'; return; }
-  state.user = { id: u.id, name: u.name, email: u.email };
-  if($('#login-remember').checked) localStorage.setItem('user_demo', JSON.stringify(state.user));
-  else sessionStorage.setItem('user_demo', JSON.stringify(state.user));
-  closeLoginModal();
-  updateAuthUI();
-  showToast(`Chào mừng ${u.name}`);
-}
-
-function logout(){
-  state.user = null;
-  localStorage.removeItem('user_demo');
-  sessionStorage.removeItem('user_demo');
-  updateAuthUI();
-  showToast('Bạn đã đăng xuất');
-}
-
-/* Registration logic */
-function showRegisterModal(){
-  $('#register-error').textContent = '';
-  $('#reg-name').value = '';
-  $('#reg-email').value = '';
-  $('#reg-pass').value = '';
-  $('#reg-pass2').value = '';
-  $('#reg-remember').checked = false;
-  $('#register-modal').setAttribute('aria-hidden','false');
-}
-function closeRegisterModal(){ $('#register-modal').setAttribute('aria-hidden','true'); }
-
-function attemptRegister(){
-  const name = $('#reg-name').value.trim();
-  const email = $('#reg-email').value.trim();
-  const pass = $('#reg-pass').value;
-  const pass2 = $('#reg-pass2').value;
-  if(!name || !email || !pass || !pass2){ $('#register-error').textContent = 'Vui lòng nhập đủ thông tin.'; return; }
-  if(pass !== pass2){ $('#register-error').textContent = 'Mật khẩu không khớp.'; return; }
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if(!emailRe.test(email)){ $('#register-error').textContent = 'Email không hợp lệ.'; return; }
-  const exists = state.users.find(u => u.email.toLowerCase() === email.toLowerCase());
-  if(exists){ $('#register-error').textContent = 'Email đã được sử dụng.'; return; }
-  const id = 'u' + Date.now();
-  const user = { id, name, email, password: pass };
-  // persist extra users separately
-  const extra = JSON.parse(localStorage.getItem('users_extra') || '[]');
-  extra.push(user);
-  localStorage.setItem('users_extra', JSON.stringify(extra));
-  // update runtime users and auto-login
-  state.users.push(user);
-  state.user = { id: user.id, name: user.name, email: user.email };
-  if($('#reg-remember').checked) localStorage.setItem('user_demo', JSON.stringify(state.user));
-  else sessionStorage.setItem('user_demo', JSON.stringify(state.user));
-  closeRegisterModal();
-  updateAuthUI();
-  showToast(`Chào mừng ${user.name}`);
-}
-
 function initEvents(){
   $('#search-btn').addEventListener('click', ()=> {
     const q = $('#search-input').value.trim();
@@ -289,23 +154,7 @@ function initEvents(){
   $('#close-cart').addEventListener('click', ()=> $('#cart-modal').setAttribute('aria-hidden','true'));
   window.addEventListener('click', e => {
     if(e.target === $('#cart-modal')) $('#cart-modal').setAttribute('aria-hidden','true');
-    if(e.target === $('#login-modal')) $('#login-modal').setAttribute('aria-hidden','true');
-    if(e.target === $('#register-modal')) $('#register-modal').setAttribute('aria-hidden','true');
   });
-
-  // login/register events
-  $('#login-btn').addEventListener('click', () => {
-    if(state.user) return logout();
-    showLoginModal();
-  });
-  $('#register-btn').addEventListener('click', () => showRegisterModal());
-  $('#close-login').addEventListener('click', ()=> closeLoginModal());
-  $('#login-submit').addEventListener('click', ()=> attemptLogin());
-  $('#login-pass').addEventListener('keydown', e => { if(e.key === 'Enter') attemptLogin(); });
-
-  $('#close-register').addEventListener('click', ()=> closeRegisterModal());
-  $('#reg-submit').addEventListener('click', ()=> attemptRegister());
-  $('#reg-pass2').addEventListener('keydown', e => { if(e.key === 'Enter') attemptRegister(); });
 
   // sticky header
   const header = $('#site-header');
@@ -320,17 +169,10 @@ function renderAll(){
   renderBanners();
   renderCategories();
   renderProducts();
-  renderBrands();
   updateCartUI();
-  updateAuthUI();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   initEvents();
-  // restore session from sessionStorage if present
-  if(!state.user){
-    const s = sessionStorage.getItem('user_demo');
-    if(s) state.user = JSON.parse(s);
-  }
   loadData();
 });

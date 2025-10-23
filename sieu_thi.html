@@ -4,13 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Siêu Thị Demo</title>
-  <link rel="stylesheet" href="sieu_thi.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <header id="site-header" class="header">
     <div class="header-inner">
       <div class="brand">
-        <div class="logo">SIÊU THỊ</div>
+        <div class="logo-wrapper">
+          <img src="https://www.shutterstock.com/image-vector/mart-logo-illustration-lettering-cart-260nw-1969845199.jpg" alt="Siêu thị logo" class="logo-img">
+          <div class="logo">
+            <a href="sieu_thi.html" style="text-decoration:none;color:var(--primary)">Mart</a>
+          </div>
+        </div>
       </div>
 
       <div class="search-wrap">
@@ -19,27 +24,40 @@
       </div>
 
       <div class="header-actions">
-        <div id="user-info" style="display:inline-block"></div>
-        <button id="cart-btn" class="icon-btn">Giỏ (<span id="cart-count">0</span>)</button>
-        <button id="register-btn" class="icon-btn">Đăng ký</button>
-        <button id="login-btn" class="icon-btn">Đăng nhập</button>
+        <!-- Links to other modules -->
+        <a class="icon-btn" href="cart.html" title="Giỏ hàng">Giỏ (<span id="cart-count">0</span>)</a>
+        <a class="icon-btn" href="login.html" title="Đăng nhập">Đăng nhập</a>
       </div>
     </div>
 
     <nav id="main-nav" class="nav">
       <ul id="categories" class="category-list"></ul>
     </nav>
-
-    <!-- Brand marquee (thương hiệu chạy từ phải sang trái) -->
-    <div class="brand-marquee" id="brand-marquee" aria-hidden="false"></div>
   </header>
 
   <main>
     <section class="banner-area">
-      <div class="banner-left" id="banner-main"></div>
+      <!-- Banner chính -->
+      <div class="banner-left" id="banner-main">
+        <div class="banner-content">
+          <img src="img_sieuthi/main_banner.jpg" alt="main banner">
+        </div>
+      </div>
+      
       <div class="banner-right">
-        <div class="banner-small" id="banner-side-1"></div>
-        <div class="banner-small" id="banner-side-2"></div>
+        <!-- Banner phụ 1 -->
+        <div class="banner-small" id="banner-side-1">
+          <div class="banner-content">
+            <img src="img_sieuthi/banner02.png" alt="banner 02">
+          </div>
+        </div>
+        
+        <!-- Banner phụ 2 -->
+        <div class="banner-small" id="banner-side-2">
+          <div class="banner-content">
+            <img src="img_sieuthi/banner03.png" alt="banner 03">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -54,36 +72,37 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <h4>Thông tin siêu thị</h4>
-        <p>Siêu thị Demo - Mua sắm tiện lợi tại Việt Nam</p>
-        <p>Địa chỉ: Hà Nội, Việt Nam</p>
+        <h4>Thông tin Mart</h4>
+        <p>Mart - Mua sắm tiện lợi tại Việt Nam</p>
+        <p>Địa chỉ: 55 Giải Phóng, Hai Bà Trưng, Hà Nội</p>
       </div>
       <div>
-        <h4>Về chúng tôi</h4>
+        <h4>Về Mart</h4>
         <ul>
-          <li>Giới thiệu</li>
-          <li>Tuyển dụng</li>
-          <li>Hệ thống cửa hàng</li>
+          <li><a href="#" style="color:inherit;text-decoration:none">Giới thiệu</a></li>
+          <li><a href="#" style="color:inherit;text-decoration:none">Tuyển dụng</a></li>
+          <li><a href="#" style="color:inherit;text-decoration:none">Hệ thống cửa hàng</a></li>
         </ul>
       </div>
       <div>
-        <h4>Hỗ trợ khách hàng</h4>
+        <h4>Chính sách</h4>
         <ul>
-          <li>Chính sách đổi trả</li>
-          <li>Thanh toán & Giao hàng</li>
-          <li>FAQ</li>
+          <li><a href="#" style="color:inherit;text-decoration:none">Đổi trả & Hoàn tiền</a></li>
+          <li><a href="#" style="color:inherit;text-decoration:none">Thanh toán & Vận chuyển</a></li>
+          <li><a href="#" style="color:inherit;text-decoration:none">Điều khoản dịch vụ</a></li>
         </ul>
       </div>
       <div>
-        <h4>Chăm sóc khách hàng</h4>
+        <h4>Liên hệ</h4>
         <p>Hotline: 1900-0123</p>
-        <p>Email: support@demo.vn</p>
+        <p>Email: support@martdemo.vn</p>
+        <p>Giờ làm việc: 8:00 - 22:00</p>
       </div>
     </div>
-    <div class="footer-bottom">© 2025 Siêu Thị Demo</div>
+    <div class="footer-bottom">© 2025 Mart</div>
   </footer>
 
-  <!-- Cart Modal -->
+  <!-- Cart Modal (kept in page to match original behavior) -->
   <div id="cart-modal" class="cart-modal" aria-hidden="true">
     <div class="cart-content">
       <button id="close-cart" class="close-btn">×</button>
@@ -95,42 +114,7 @@
     </div>
   </div>
 
-  <!-- Login Modal -->
-  <div id="login-modal" class="login-modal" aria-hidden="true">
-    <div class="login-content">
-      <button id="close-login" class="close-btn">×</button>
-      <h3>Đăng nhập</h3>
-      <div id="login-error" style="color:#c00;margin-bottom:8px"></div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <input id="login-email" type="email" placeholder="Email" />
-        <input id="login-pass" type="password" placeholder="Mật khẩu" />
-        <div style="display:flex;gap:8px;align-items:center">
-          <label><input id="login-remember" type="checkbox" /> Ghi nhớ</label>
-          <button id="login-submit" class="btn-add" style="margin-left:auto">Đăng nhập</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Register Modal -->
-  <div id="register-modal" class="login-modal" aria-hidden="true">
-    <div class="login-content">
-      <button id="close-register" class="close-btn">×</button>
-      <h3>Đăng ký</h3>
-      <div id="register-error" style="color:#c00;margin-bottom:8px"></div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <input id="reg-name" type="text" placeholder="Họ & tên" />
-        <input id="reg-email" type="email" placeholder="Email" />
-        <input id="reg-pass" type="password" placeholder="Mật khẩu" />
-        <input id="reg-pass2" type="password" placeholder="Nhập lại mật khẩu" />
-        <div style="display:flex;gap:8px;align-items:center">
-          <label><input id="reg-remember" type="checkbox" /> Ghi nhớ</label>
-          <button id="reg-submit" class="btn-add" style="margin-left:auto">Đăng ký</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="sieu_thi.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/page-products.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đăng nhập</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner" style="justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="sieu_thi.html" style="text-decoration:none;color:var(--primary);font-weight:700">← Quay lại</a>
+        <div class="logo">SIÊU THỊ</div>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:420px;margin:40px auto;padding:16px">
+    <h2>Đăng nhập</h2>
+    <div id="login-error" style="color:#c00;margin-bottom:8px"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <input id="login-email" type="email" placeholder="Email" />
+      <input id="login-pass" type="password" placeholder="Mật khẩu" />
+      <div style="display:flex;gap:8px;align-items:center">
+        <label><input id="login-remember" type="checkbox" /> Ghi nhớ</label>
+        <button id="login-submit" class="btn-add" style="margin-left:auto">Đăng nhập</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/page-login.js" defer></script>
+</body>
+</html>

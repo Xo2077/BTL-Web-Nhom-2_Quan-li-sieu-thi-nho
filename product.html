@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chi tiết sản phẩm</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner" style="justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="sieu_thi.html" style="text-decoration:none;color:var(--primary);font-weight:700">← Quay lại</a>
+        <div class="logo">SIÊU THỊ</div>
+      </div>
+      <div id="user-info-small"></div>
+    </div>
+  </header>
+
+  <main style="max-width:1200px;margin:24px auto;padding:0 16px">
+    <div id="product-detail" style="display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start"></div>
+
+    <section style="margin-top:28px">
+      <h3>Sản phẩm liên quan</h3>
+      <div id="related-grid" class="product-grid" style="margin-top:12px"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/page-product.js" defer></script>
+</body>
+</html>

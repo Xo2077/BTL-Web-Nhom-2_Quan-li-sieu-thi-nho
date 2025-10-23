@@ -5,35 +5,23 @@
     {"id":"thucpham","name":"Thực phẩm khô"},
     {"id":"doan","name":"Đồ ăn nhanh"},
     {"id":"nuoc","name":"Đồ uống"},
-    {"id":"sua","name":"Sữa & Trứng"}
+    {"id":"sua","name":"Sữa & Trứng"},
+    {"id":"raucu","name":"Rau củ tươi"},
+    {"id":"thitca","name":"Thịt & Hải sản"},
+    {"id":"giavi","name":"Gia vị & Dầu ăn"},
+    {"id":"banh","name":"Bánh kẹo"},
+    {"id":"vecsinh","name":"Vệ sinh nhà cửa"}
   ],
-  "banners": {
-    "main": {"color":"#ff7043","label":"Khuyến mãi lớn tháng này"},
-    "side1": {"color":"#42a5f5","label":"Siêu ưu đãi"},
-    "side2": {"color":"#66bb6a","label":"Giao hàng nhanh"}
-  },
   "products": [
-    {"id":"p1","title":"Gạo thơm Việt 5kg","category":"gao","price":175000,"color":"#f06292"},
-    {"id":"p2","title":"Mì tôm vị gà 5 gói","category":"doan","price":12000,"color":"#ba68c8"},
-    {"id":"p3","title":"Nước suối 1.5L","category":"nuoc","price":8000,"color":"#4dd0e1"},
-    {"id":"p4","title":"Sữa tươi 1L","category":"sua","price":28000,"color":"#ffd54f"},
-    {"id":"p5","title":"Đậu phộng rang 200g","category":"thucpham","price":15000,"color":"#a1887f"},
-    {"id":"p6","title":"Bánh quy bơ 150g","category":"doan","price":22000,"color":"#ff8a65"},
-    {"id":"p7","title":"Ngũ cốc ăn sáng 500g","category":"gao","price":85000,"color":"#90caf9"},
-    {"id":"p8","title":"Nước trà 330ml","category":"nuoc","price":9000,"color":"#c5e1a5"},
-    {"id":"p9","title":"Trứng gà sạch 10 quả","category":"sua","price":42000,"color":"#ffe082"},
-    {"id":"p10","title":"Bột ngọt 500g","category":"thucpham","price":17000,"color":"#bcaaa4"}
-    {"id":"p10","title":"Bột ngọt 500g","category":"thucpham","price":17000,"color":"#bcaaa4"}
-    
-  ],
-  "users": [
-    {"id":"u1","name":"Khách Demo","email":"demo@demo.vn","password":"demo123"}
-  ],
-  "brands": [
-    {"id":"b1","name":"Vinmart","color":"#e91e63"},
-    {"id":"b2","name":"Co.opmart","color":"#2196f3"},
-    {"id":"b3","name":"BigC","color":"#ff9800"},
-    {"id":"b4","name":"Lotte","color":"#8bc34a"},
-    {"id":"b5","name":"Aeon","color":"#9c27b0"}
+    {"id":"p1","title":"Gạo thơm Việt 5kg","category":"gao","price":175000,"color":"#f06292","image":"https://giagao.com/wp-content/uploads/2021/08/gao-ST21_AAN.jpg"},
+    {"id":"p2","title":"Mì tôm vị gà 5 gói","category":"doan","price":12000,"color":"#ba68c8","image":"https://product.hstatic.net/1000246697/product/mi-hao-hao-ga-vang-goi-74g-201912051051325592_565fd91d57ee402f93765605109b7761.jpg"},
+    {"id":"p3","title":"Nước suối 1.5L","category":"nuoc","price":8000,"color":"#4dd0e1","image":"https://cdn.tgdd.vn/Products/Images/2563/84814/bhx/nuoc-tinh-khiet-aquafina-15-lit-202407121349505776.jpg"},
+    {"id":"p4","title":"Sữa tươi 1L","category":"sua","price":28000,"color":"#ffd54f","image":"https://images-handler.kamereo.vn/eyJidWNrZXQiOiJpbWFnZS1oYW5kbGVyLXByb2QiLCJrZXkiOiJzdXBwbGllci82NTQvUFJPRFVDVF9JTUFHRS9iYWUzNWI2YS0wZTBjLTRiMzktYTFjZC1iMzE0ZDJjNmExZDMucG5nIn0="},
+    {"id":"p5","title":"Đậu phộng rang 200g","category":"thucpham","price":15000,"color":"#a1887f","image":"https://images-handler.kamereo.vn/eyJidWNrZXQiOiJpbWFnZS1oYW5kbGVyLXByb2QiLCJrZXkiOiJzdXBwbGllci82NTQvUFJPRFVDVF9JTUFHRS80NmQ1NmE0MC1mZTFiLTQ1M2ItYmVkNS1iMDU3MDRkNjgyZmMucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyNTAsImhlaWdodCI6MjUwLCJmaXQiOiJmaWxsIn19fQ=="},
+    {"id":"p6","title":"Bánh quy bơ 150g","category":"doan","price":22000,"color":"#ff8a65","image":"https://product.hstatic.net/1000282430/product/banh-quy-bo-vi-muoi-9-grandes-galettes-st-michel-150g_60f19fa97adc4b89b909eef0eb8b904d.jpg"},
+    {"id":"p7","title":"Ngũ cốc ăn sáng 500g","category":"gao","price":85000,"color":"#90caf9","image":"https://www.lottemart.vn/media/catalog/product/cache/0x0/8/8/8852756346053.jpg.webp"},
+    {"id":"p8","title":"Nước trà 330ml","category":"nuoc","price":9000,"color":"#c5e1a5","image":"https://cdn.tgdd.vn/Products/Images/8938/196053/bhx/thung-24-chai-tra-thanh-nhiet-drthanh-khong-duong-330ml-202408200932376507.jpg"},
+    {"id":"p9","title":"Trứng gà sạch 10 quả","category":"sua","price":42000,"color":"#ffe082","image":"https://hoayeuthuong.com/hinh-hoa-tuoi/moingay/11953_trung-ga--quahop.jpg"},
+    {"id":"p10","title":"Bột ngọt 500g","category":"thucpham","price":17000,"color":"#bcaaa4","image":"https://product.hstatic.net/200000352097/product/bot-ngot-ajinomoto-goi-1kg-201912111050340356_d2a2e8ebd7f045b6b8836c299420ac42.jpg"}
   ]
 }
