@@ -209,3 +209,13 @@ body {
     align-self: flex-end;
   }
 }
+
+.cart-footer-info {
+  text-align: center;
+  padding: 12px 0;
+  background: #f1f5ff;
+  border-top: 1px solid #e0e7ff;
+  border-radius: 0 0 10px 10px;
+  color: #555;
+  font-size: 14px;
+}
