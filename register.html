@@ -1,37 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Đăng ký</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta charset="UTF-8">
+  <title>Đăng ký - Siêu Thị Mini</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Liên kết file CSS -->
+  <link rel="stylesheet" href="assets/css/register.css">
+  
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner" style="justify-content:space-between">
-      <div style="display:flex;align-items:center;gap:12px">
-        <a href="sieu_thi.html" style="text-decoration:none;color:var(--primary);font-weight:700">← Quay lại</a>
-        <div class="logo">SIÊU THỊ</div>
-      </div>
+  <div class="register-container">
+    <div class="register-header">
+      <h2>Đăng ký</h2>
+      <p>Tạo tài khoản để bắt đầu mua sắm</p>
     </div>
-  </header>
 
-  <main style="max-width:420px;margin:40px auto;padding:16px">
-    <h2>Đăng ký</h2>
-    <div id="register-error" style="color:#c00;margin-bottom:8px"></div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <input id="reg-name" type="text" placeholder="Họ & tên" />
-      <input id="reg-email" type="email" placeholder="Email" />
-      <input id="reg-pass" type="password" placeholder="Mật khẩu" />
-      <input id="reg-pass2" type="password" placeholder="Nhập lại mật khẩu" />
-      <div style="display:flex;gap:8px;align-items:center">
-        <label><input id="reg-remember" type="checkbox" /> Ghi nhớ</label>
-        <button id="reg-submit" class="btn-add" style="margin-left:auto">Đăng ký</button>
-      </div>
+    <div class="form-group">
+      <label for="reg-name">Họ và tên</label>
+      <input type="text" id="reg-name" placeholder="Nhập họ tên đầy đủ">
     </div>
-  </main>
 
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/page-register.js" defer></script>
+    <div class="form-group">
+      <label for="reg-email">Email</label>
+      <input type="email" id="reg-email" placeholder="Nhập email của bạn">
+    </div>
+
+    <div class="form-group">
+      <label for="reg-pass">Mật khẩu</label>
+      <input type="password" id="reg-pass" placeholder="Tạo mật khẩu (ít nhất 6 ký tự)">
+    </div>
+
+    <div class="form-group">
+      <label for="reg-pass2">Xác nhận mật khẩu</label>
+      <input type="password" id="reg-pass2" placeholder="Nhập lại mật khẩu">
+    </div>
+
+    <div class="remember">
+      <input type="checkbox" id="reg-terms">
+      <label for="reg-terms">Tôi đồng ý với <a href="#">điều khoản dịch vụ</a></label>
+    </div>
+
+    <button id="reg-submit" class="btn-register">Đăng ký</button>
+    <div id="register-error" class="register-error"></div>
+
+    <div class="extra-links">
+      Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a>
+    </div>
+
+    <!-- 🔗 Nút quay lại trang chủ -->
+    <div class="back-home">
+      <a href="sieu_thi.html">← Quay lại trang chủ</a>
+    </div>
+  </div>
+
+  <!-- Liên kết file JS -->
+  <script src="assets/js/page-register.js"></script>
 </body>
 </html>

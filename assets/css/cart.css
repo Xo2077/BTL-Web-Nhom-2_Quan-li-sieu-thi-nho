@@ -1,0 +1,211 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f7f9fc;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-container {
+  flex: 1;
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.cart-container h2 {
+  font-size: 22px;
+  color: #0052d4;
+  margin-bottom: 20px;
+}
+
+.cart-page-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fbff;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.cart-page-item img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-page-details {
+  flex: 1;
+  margin-left: 16px;
+}
+
+.cart-page-title {
+  font-weight: 600;
+  color: #222;
+}
+
+.cart-page-price {
+  color: #0052d4;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.cart-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-page-actions button {
+  background: #0052d4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 0;
+  transition: 0.2s;
+}
+
+.cart-page-actions .qty {
+  width: 25px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* === CART FOOTER === */
+.cart-root {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 10px 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ====== Từng sản phẩm trong giỏ với class riêng ====== */
+.cart-page-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 14px 0;
+}
+
+/* Ảnh sản phẩm */
+.cart-page-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+/* Thông tin bên phải ảnh */
+.cart-page-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Tên sản phẩm */
+.cart-page-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+
+/* Giá */
+.cart-page-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ====== Vùng nút điều khiển (tăng / giảm / xoá) ====== */
+.cart-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.cart-page-controls button {
+  background: #f2f2f2;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Nút xoá 🗑 */
+.cart-page-controls .del {
+  background: #ff5252;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+}
+
+/* Số lượng hiển thị */
+.cart-page-controls span {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ====== Tổng tiền từng sản phẩm ====== */
+.cart-page-sum {
+  font-weight: 600;
+  color: #333;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* ====== Tổng tiền giỏ hàng ====== */
+.cart-page-total {
+  text-align: right;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* ====== Responsive: màn hình nhỏ ====== */
+@media (max-width: 600px) {
+  .cart-page-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-page-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cart-page-sum {
+    align-self: flex-end;
+  }
+}

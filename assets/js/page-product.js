@@ -35,9 +35,9 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div style="margin-bottom:12px">Tình trạng: <strong style="color:${p.stock==='in'?'#2e7d32':'#c62828'}">${p.stock==='in'?'Còn hàng':'Hết hàng'}</strong></div>
 
           <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
-            <button id="qty-dec" class="icon-btn">−</button>
+            <button id="qty-dec" class="icon-btn" style="color: #000;">−</button>
             <input id="qty" value="1" style="width:56px;text-align:center;padding:8px;border:1px solid #ddd;border-radius:6px" />
-            <button id="qty-inc" class="icon-btn">+</button>
+            <button id="qty-inc" class="icon-btn" style="color: #000;">+</button>
             <button id="add-cart" class="btn-add" style="margin-left:auto">Thêm vào giỏ</button>
             <button id="buy-now" class="btn-add" style="background:#ff9800">Mua ngay</button>
           </div>
@@ -77,7 +77,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     if(rg){
       related.forEach(r => {
         const card = document.createElement('div'); card.className = 'product-card';
-        const img = document.createElement('img'); img.src = svgDataUrl(r.color||'#888', r.title, 600,400); img.alt = r.title;
+        //anh san pham lien quan
+        const img = document.createElement('img'); 
+        // Nếu có ảnh thật thì dùng ảnh thật, ngược lại tạo ảnh SVG tạm
+        if (r.image && r.image.trim() !== "") {
+          img.src = r.image;
+        } else {
+          img.src = ST.svgDataUrl(r.color || '#888', r.title, 600, 400);
+        }
+        img.alt = r.title;
         const title = document.createElement('div'); title.className='product-title'; title.textContent = r.title;
         const price = document.createElement('div'); price.className='product-price'; price.textContent = priceFmt(r.price);
         const btn = document.createElement('button'); btn.className='btn-add'; btn.textContent='Xem';

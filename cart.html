@@ -1,26 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Giỏ hàng</title>
+  <title>Giỏ hàng | Mart</title>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/cart.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner" style="justify-content:space-between">
-      <div style="display:flex;align-items:center;gap:12px">
-        <a href="sieu_thi.html" style="text-decoration:none;color:var(--primary);font-weight:700">← Quay lại</a>
-        <div class="logo">Mart</div>
+  <!-- Header giống sieu_thi.html -->
+  <header id="site-header" class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-wrapper">
+          <img src="https://www.shutterstock.com/image-vector/mart-logo-illustration-lettering-cart-260nw-1969845199.jpg" alt="Siêu thị logo" class="logo-img">
+          <div class="logo">
+            <a href="sieu_thi.html" style="text-decoration:none;"><span>MART</span></a>
+          </div>
+        </div>
       </div>
-      <div id="user-info-small"></div>
+
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Tìm kiếm sản phẩm, ví dụ: gạo, mì tôm..." />
+        <button id="search-btn">Tìm</button>
+      </div>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="cart.html" title="Giỏ hàng" style="text-decoration: none;">GIỎ HÀNG (<span id="cart-count">0</span>)</a>
+        <a class="icon-btn" href="login.html" title="Đăng nhập" style="text-decoration: none;">ĐĂNG NHẬP</a>
+      </div>
     </div>
+
+    <!-- KHÔNG có thanh nav ở đây -->
   </header>
 
-  <main style="max-width:900px;margin:24px auto;padding:16px">
+  <main class="cart-container">
     <h2>Giỏ hàng của bạn</h2>
-    <div id="cart-root"></div>
+    <div id="cart-root" class="cart-root"></div>
   </main>
+
+  <footer class="cart-footer-info">
+    <p>© 2025 Mart Demo — Mua sắm tiện lợi mỗi ngày</p>
+  </footer>
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/page-cart.js" defer></script>
